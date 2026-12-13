@@ -8,6 +8,13 @@ type ProjectCardProps = {
 };
 
 export default function ProjectCard({ project, index }: ProjectCardProps) {
+  const collectionCount =
+    project.contentType === "brand-videos"
+      ? project.brands.length
+      : project.collections.length;
+  const collectionLabel =
+    project.contentType === "brand-videos" ? "brands" : "collections";
+
   return (
     <Link
       className="group block min-w-0"
@@ -43,7 +50,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           {project.description}
         </p>
         <p className="mt-3 mb-0 text-[9px] font-semibold tracking-[0.1em] text-orange uppercase">
-          {project.collections.length} collections <span aria-hidden="true">·</span> View gallery
+          {collectionCount} {collectionLabel} <span aria-hidden="true">·</span> View gallery
         </p>
       </article>
     </Link>

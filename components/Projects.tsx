@@ -10,8 +10,8 @@ export default function Projects() {
         <div className="mb-14 flex items-end justify-between gap-[30px] max-sm:mb-[35px] max-sm:block">
           <div>
             <p className="m-0 text-[10px] leading-[1.6] font-bold tracking-[0.13em] text-orange uppercase">03 / Selected work projects</p>
-            <h2 className="mt-[14px] text-[clamp(37px,4.6vw,56px)] leading-[1.1] font-medium tracking-[-0.065em] max-sm:text-[39px]">
-              Ideas out <span className="font-serif font-normal tracking-[-0.07em] text-orange italic">in the world.</span>
+            <h2 className="mt-3.5 text-[clamp(37px,4.6vw,56px)] leading-[1.1] font-medium tracking-[-0.065em] max-sm:text-[39px]">
+              Work <span className="font-serif font-normal tracking-[-0.02em] text-orange">experience.</span>
             </h2>
           </div>
           <p className="mb-[5px] mt-0 max-w-[265px] text-[13px] leading-[1.7] text-muted max-sm:mt-[13px] max-sm:mb-0">

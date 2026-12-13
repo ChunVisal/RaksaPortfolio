@@ -6,36 +6,62 @@ export const projects: Project[] = [
     title: "Content Creation",
     category: "Stories & ideas",
     description:
-      "Interviews, creative ideas, and personal stories made to connect with an audience.",
+      "Video content created for beauty and lifestyle brands.",
     image: "/images/project/contant.png",
-    collections: [
+    contentType: "brand-videos",
+    brands: [
       {
-        slug: "content-interview",
-        title: "Content Interview",
-        images: [
-          {
-            src: "/images/project/photoshoot.png",
-            alt: "Behind the scenes of a creator filming a beauty video",
-          },
-        ],
+        slug: "ek-beauty",
+        title: "Ek Beauty",
+        description:
+          "Promotional videos, brand events, and audience-focused beauty content.",
+        logo: "/images/experience/ekbeauty.png",
+        videos: [],
       },
       {
-        slug: "creative-content",
-        title: "Creative Content Ideas",
-        images: [
-          {
-            src: "/images/hero.png",
-            alt: "Studio portrait used as a creative content concept",
-          },
-        ],
+        slug: "coschange",
+        title: "Coschange",
+        description:
+          "Social media videos planned, filmed, and edited for beauty campaigns.",
+        logo: "/images/experience/coschange.png",
+        videos: [],
       },
       {
-        slug: "personal-content",
-        title: "Personal Content",
-        images: [
+        slug: "beauty-world-cambodia",
+        title: "Beauty World Cambodia",
+        description:
+          "Beauty campaigns and creator content for skincare brands in Cambodia.",
+        logo: "/images/experience/beautyworld.png",
+        videos: [
           {
-            src: "/images/about.png",
-            alt: "Personal Raksa Sou portrait artwork",
+            youtubeUrl: "https://www.youtube.com/shorts/JSg6NvpfPPU",
+          },
+          {
+            youtubeUrl: "https://www.youtube.com/shorts/VZRA86ma_kw",
+          },
+          {
+            youtubeUrl: "https://www.youtube.com/shorts/svvoOUXrwfE",
+          },
+          {
+            youtubeUrl: "https://www.youtube.com/shorts/8m30zHYKh9g",
+          },
+          {
+            youtubeUrl: "https://www.youtube.com/shorts/mXFTs0Qvoik",
+          },
+          {
+            youtubeUrl: "https://www.youtube.com/shorts/cH1iU6woiH4",
+          },
+          {
+            youtubeUrl: "https://www.youtube.com/shorts/FR3nFAbdLaw",
+          },
+          {
+            youtubeUrl: "https://www.youtube.com/shorts/txNYnclxhII",
+          },
+          {
+            youtubeUrl: "https://www.youtube.com/shorts/zT9MQh2Kl7w",
+          },
+          {
+            youtubeUrl: "https://www.youtube.com/shorts/2_oKQCceC9c",
           },
         ],
       },
@@ -48,6 +74,7 @@ export const projects: Project[] = [
     description:
       "A collection for skincare poster designs, fashion styles, and visual experiments.",
     image: "/images/project/graphicdesign.png",
+    contentType: "image-collections",
     collections: [
       {
         slug: "skincare-posters",
@@ -82,6 +109,7 @@ export const projects: Project[] = [
     description:
       "A visual journal of shoot ideas, portraits, and the moments in between.",
     image: "/images/project/photoshoot.png",
+    contentType: "image-collections",
     collections: [
       {
         slug: "shooting-ideas",

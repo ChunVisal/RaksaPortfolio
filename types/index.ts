@@ -1,13 +1,38 @@
 import type { ComponentType } from "react";
 import type { SvgIconProps } from "@thesvg/react";
 
-export type Project = {
+type ProjectBase = {
   slug: string;
   title: string;
   category: string;
   description: string;
   image: string;
-  collections: ProjectCollection[];
+};
+
+export type Project = ProjectBase &
+  (
+    | {
+        contentType: "brand-videos";
+        brands: ProjectBrand[];
+        collections?: never;
+      }
+    | {
+        contentType: "image-collections";
+        collections: ProjectCollection[];
+        brands?: never;
+      }
+  );
+
+export type ProjectBrand = {
+  slug: string;
+  title: string;
+  description: string;
+  logo: string;
+  videos: ProjectVideo[];
+};
+
+export type ProjectVideo = {
+  youtubeUrl: string;
 };
 
 export type ProjectCollection = {

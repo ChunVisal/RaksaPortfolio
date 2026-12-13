@@ -22,7 +22,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-[85px] w-[calc(100%-64px)] max-w-[1120px] items-center justify-between border-b border-zinc-800 max-sm:h-[73px] max-sm:w-[calc(100%-40px)]">
         <a
           className="text-[24px] font-extrabold tracking-[-0.09em] max-sm:text-[22px]"
-          href="#top"
+          href="/"
           aria-label="Raksa Sou home"
         >
           DIVA <span className="text-orange">RS.</span>
