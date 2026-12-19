@@ -32,7 +32,7 @@ export type ProjectBrand = {
 };
 
 export type ProjectVideo = {
-  youtubeUrl: string;
+  facebookUrl: string;
 };
 
 export type ProjectCollection = {

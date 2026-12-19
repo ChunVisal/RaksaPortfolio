@@ -24,7 +24,11 @@ export const projects: Project[] = [
         description:
           "Social media videos planned, filmed, and edited for beauty campaigns.",
         logo: "/images/experience/coschange.png",
-        videos: [],
+        videos: [
+          {
+            facebookUrl: "https://www.facebook.com/share/1EJxkoqwSw/",
+          },
+        ],
       },
       {
         slug: "beauty-world-cambodia",
@@ -32,38 +36,7 @@ export const projects: Project[] = [
         description:
           "Beauty campaigns and creator content for skincare brands in Cambodia.",
         logo: "/images/experience/beautyworld.png",
-        videos: [
-          {
-            youtubeUrl: "https://www.youtube.com/shorts/JSg6NvpfPPU",
-          },
-          {
-            youtubeUrl: "https://www.youtube.com/shorts/VZRA86ma_kw",
-          },
-          {
-            youtubeUrl: "https://www.youtube.com/shorts/svvoOUXrwfE",
-          },
-          {
-            youtubeUrl: "https://www.youtube.com/shorts/8m30zHYKh9g",
-          },
-          {
-            youtubeUrl: "https://www.youtube.com/shorts/mXFTs0Qvoik",
-          },
-          {
-            youtubeUrl: "https://www.youtube.com/shorts/cH1iU6woiH4",
-          },
-          {
-            youtubeUrl: "https://www.youtube.com/shorts/FR3nFAbdLaw",
-          },
-          {
-            youtubeUrl: "https://www.youtube.com/shorts/txNYnclxhII",
-          },
-          {
-            youtubeUrl: "https://www.youtube.com/shorts/zT9MQh2Kl7w",
-          },
-          {
-            youtubeUrl: "https://www.youtube.com/shorts/2_oKQCceC9c",
-          },
-        ],
+        videos: [],
       },
     ],
   },

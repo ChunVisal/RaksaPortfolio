@@ -163,26 +163,34 @@ export default function BrandVideoGallery({ brands }: BrandVideoGalleryProps) {
         {activeBrand.videos.length > 0 ? (
           <div className="grid grid-cols-3 gap-4 max-lg:grid-cols-2 max-sm:grid-cols-1">
             {activeBrand.videos.map((video, videoIndex) => {
-              const embedUrl = getYouTubeEmbedUrl(video.youtubeUrl);
+              const embedUrl = getFacebookEmbedUrl(video.facebookUrl);
 
               return (
                 <article
                   className="overflow-hidden bg-surface-raised"
-                  key={video.youtubeUrl}
+                  key={video.facebookUrl}
                 >
                   {embedUrl ? (
                     <iframe
-                      className="aspect-[9/16] w-full"
+                      className="aspect-[9/16] w-full border-0"
                       src={embedUrl}
                       title={`${activeBrand.title} video ${videoIndex + 1}`}
                       loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      referrerPolicy="strict-origin-when-cross-origin"
+                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                       allowFullScreen
                     />
+                  ) : isFacebookUrl(video.facebookUrl) ? (
+                    <a
+                      className="grid aspect-[9/16] place-items-center p-6 text-center text-sm text-ink transition-colors hover:text-orange"
+                      href={video.facebookUrl}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      Watch on Facebook
+                    </a>
                   ) : (
                     <div className="grid aspect-[9/16] place-items-center p-6 text-center text-sm text-muted">
-                      Add a valid YouTube link for this video.
+                      Add a valid Facebook link for this video.
                     </div>
                   )}
                 </article>
@@ -199,33 +207,59 @@ export default function BrandVideoGallery({ brands }: BrandVideoGalleryProps) {
   );
 }
 
-function getYouTubeEmbedUrl(url: string) {
+const FACEBOOK_HOSTS = new Set([
+  "facebook.com",
+  "m.facebook.com",
+  "mbasic.facebook.com",
+  "fb.watch",
+  "fb.com",
+]);
+
+function isFacebookUrl(url: string) {
+  try {
+    return FACEBOOK_HOSTS.has(facebookHostname(url));
+  } catch {
+    return false;
+  }
+}
+
+function getFacebookEmbedUrl(url: string) {
   try {
     const parsedUrl = new URL(url);
-    const hostname = parsedUrl.hostname.replace(/^www\./, "");
-    let videoId: string | null = null;
+    const hostname = facebookHostname(url);
 
-    if (hostname === "youtu.be") {
-      videoId = parsedUrl.pathname.split("/").filter(Boolean)[0] ?? null;
-    } else if (
-      hostname === "youtube.com" ||
-      hostname === "m.youtube.com"
-    ) {
-      const pathParts = parsedUrl.pathname.split("/").filter(Boolean);
-
-      if (parsedUrl.pathname === "/watch") {
-        videoId = parsedUrl.searchParams.get("v");
-      } else if (["embed", "shorts", "live"].includes(pathParts[0] ?? "")) {
-        videoId = pathParts[1] ?? null;
-      }
-    }
-
-    if (!videoId || !/^[\w-]{11}$/.test(videoId)) {
+    if (!FACEBOOK_HOSTS.has(hostname) || !isEmbeddableFacebookVideo(parsedUrl, hostname)) {
       return null;
     }
 
-    return `https://www.youtube-nocookie.com/embed/${videoId}`;
+    const params = new URLSearchParams({
+      href: parsedUrl.toString(),
+      show_text: "false",
+      width: "500",
+    });
+
+    return `https://www.facebook.com/plugins/video.php?${params.toString()}`;
   } catch {
     return null;
   }
+}
+
+function facebookHostname(url: string) {
+  return new URL(url).hostname.replace(/^www\./, "");
+}
+
+function isEmbeddableFacebookVideo(parsedUrl: URL, hostname: string) {
+  if (hostname === "fb.watch") {
+    return parsedUrl.pathname.length > 1;
+  }
+
+  const path = parsedUrl.pathname;
+
+  return (
+    path.startsWith("/reel/") ||
+    path.startsWith("/reels/") ||
+    path.includes("/videos/") ||
+    path === "/watch" ||
+    path.startsWith("/watch/")
+  );
 }
